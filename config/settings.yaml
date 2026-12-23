@@ -1,0 +1,140 @@
+# Livestream Chat Analytics Configuration
+
+channels:
+  - name: "altitudesr"
+    platform: "twitch"
+    url: "https://www.twitch.tv/altitudesr"
+    active: true
+
+# Platform-specific settings
+platforms:
+  twitch:
+    # Max VODs to fetch per channel (Twitch stores ~150-180)
+    max_vods: 180
+    # Chat download timeout per VOD (seconds)
+    download_timeout: 300
+    # Retry attempts
+    retries: 3
+
+  youtube:
+    # Max videos to fetch per channel
+    max_videos: 100
+    download_timeout: 300
+    retries: 3
+
+  kick:
+    max_vods: 100
+    download_timeout: 300
+    retries: 3
+
+# Analysis settings
+analysis:
+  # Denver sports topics to track
+  sports_topics:
+    nfl:
+      team: "Denver Broncos"
+      keywords:
+        - "broncos"
+        - "bronco"
+        - "nfl"
+        - "football"
+        - "atkinson"
+        - "russell wilson"
+        - "wilson"
+        - "sean payton"
+        - "payton"
+        - "empower field"
+        - "empowerfield"
+        - "denver"
+      players:
+        - "russell wilson"
+        - "sean payton"
+        - "patrick atkinson"
+        - "jarvis landry"
+        - "gabe davis"
+        - "josh palmer"
+        - "courtland sutton"
+        - "brandon aiyuk"
+    nba:
+      team: "Denver Nuggets"
+      keywords:
+        - "nuggets"
+        - "nugget"
+        - "nba"
+        - "jokic"
+        - "murray"
+        - "gordon"
+        - "portland"
+        - "phoenix"
+        - "lakers"
+        - "celtics"
+        - "celtics"
+        - "denver"
+      players:
+        - "nikola jokic"
+        - "jamal murray"
+        - "aaron gordon"
+        - "michael porter jr"
+        - "kentavious pauldridge"
+    nhl:
+      team: "Colorado Avalanche"
+      keywords:
+        - "avalanche"
+        - "avos"
+        - "nhl"
+        - "hockey"
+        - "makar"
+        - "rantanen"
+        - "kozlaw"
+        - "denver"
+      players:
+        - "cale makar"
+        - "mikko rantanen"
+        - "devin setoguchi"
+        - "alexandar georgiev"
+    mlb:
+      team: "Colorado Rockies"
+      keywords:
+        - "rockies"
+        - "rocky"
+        - "mlb"
+        - "baseball"
+        - "coors field"
+        - "denver"
+      players:
+        - "nolan arenado"
+        - "trevor story"
+        - "ryan fulton"
+    college:
+      team: "Colorado Buffaloes"
+      keywords:
+        - "buffaloes"
+        - "buffalo"
+        - "colorado"
+        - "cu"
+        - "pac-12"
+        - "big-12"
+        - "football"
+        - "basketball"
+      players:
+        - "deion sanders"
+        - "shane steichen"
+
+  sentiment:
+    # Minimum message length for sentiment analysis
+    min_length: 4
+    # Language
+    language: "english"
+
+  sports_detection:
+    # Minimum confidence for sports topic classification
+    min_confidence: 0.6
+
+# Output settings
+output:
+  # Raw chat export directory
+  raw_dir: "data/raw"
+  # Processed data directory
+  processed_dir: "data/processed"
+  # Notebook output directory
+  notebook_output: "notebooks/output"

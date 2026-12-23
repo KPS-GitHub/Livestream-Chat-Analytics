@@ -1,0 +1,23 @@
+# Core dependencies
+click>=8.1.0
+pydantic>=2.0
+sqlalchemy>=2.0
+chat-downloader>=0.2.0
+requests>=2.31
+rich>=13.0
+python-dotenv>=1.0
+pyyaml>=6.0
+
+# Analysis
+pandas>=2.1
+numpy>=1.26
+matplotlib>=3.8
+seaborn>=0.13
+plotly>=5.18
+vaderSentiment>=3.3
+
+# Dev dependencies
+pytest>=7.0
+pytest-cov>=4.0
+black>=23.0
+jupyter>=1.0
